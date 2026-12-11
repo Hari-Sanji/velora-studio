@@ -1,0 +1,42 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# New → Blueprint → pick this repository. Render will ask you for every
+# value marked `sync: false` (secrets are never stored in this file).
+services:
+  - type: web
+    name: velora-studio
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      # Your public URL, no trailing slash (update after adding a custom domain)
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://velora-studio.onrender.com
+      # Supabase (publishable key is browser-safe; access is protected by RLS)
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://uoamcoaodqucuwlbqden.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        value: sb_publishable_wN8BmlU9kFM7NCOlfp73qg_O4GTTl17
+      # Secrets — paste the values from your .env.local when Render asks
+      - key: INQUIRY_SERVER_SECRET
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_TO_EMAIL
+        sync: false
+      # Email settings
+      - key: RESEND_FROM_EMAIL
+        value: "VÉLORA Digital Studio <onboarding@resend.dev>"
+      - key: RESEND_TEMPLATE_NEW_INQUIRY
+        value: velora-new-inquiry
+      - key: RESEND_TEMPLATE_INQUIRY_RECEIVED
+        value: velora-inquiry-received
+      - key: SEND_CLIENT_ACKNOWLEDGEMENT
+        value: "false"
